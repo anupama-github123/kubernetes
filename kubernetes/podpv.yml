@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-pv
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - sleep 3600
+      volumeMounts:
+        - name: first-storage
+          mountPath: /data
+  volumes:
+    - name: first-storage
+      persistentVolumeClaim:
+        claimName: first-pvc
